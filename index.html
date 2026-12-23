@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Snow Contest</title>
+    <meta name="description" content="A 60-second snowball fight in your browser. Aim, throw, build a streak, and leave the cocoa alone." />
+    <meta name="theme-color" content="#2f5587" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Snow Contest" />
+    <meta property="og:description" content="You have 60 seconds and a lot of snow. Beat my score." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body data-screen="menu">
+    <canvas id="game" tabindex="-1" aria-label="Snowball fight. Aim with the arrow keys and throw with Space."></canvas>
+
+    <main>
+    <section class="menu" data-for="menu">
+      <h1 data-snow="shape" data-snow-max="13" aria-label="Snow Contest"><svg viewBox="0 0 620 285" aria-hidden="true">
+        <g fill="none" stroke="#1b2a52" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 9)"><g transform="translate(37.9 24) scale(1.220)"><path transform="translate(0 0) rotate(-3 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(114 4) rotate(2 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(224 -2) rotate(0 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(348 3) rotate(2 49 45)" d="M0 0L22 90L49 22L76 90L98 0"/></g><g transform="translate(18.0 176) scale(0.837)"><path transform="translate(0 2) rotate(-2 34 45)" d="M66 17C50-7 2-6 2 45C2 96 50 97 66 73"/><path transform="translate(106 -3) rotate(2 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(224 3) rotate(-1 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(328 -2) rotate(2 33 45)" d="M0 0H66M33 0V90"/><path transform="translate(432 2) rotate(-2 27 45)" d="M54 0H3V90H54M3 45H44"/><path transform="translate(524 -2) rotate(1 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(632 3) rotate(-2 33 45)" d="M0 0H66M33 0V90"/></g></g>
+        <g fill="none" stroke="#1b2a52" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)"><g transform="translate(37.9 24) scale(1.220)"><path transform="translate(0 0) rotate(-3 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(114 4) rotate(2 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(224 -2) rotate(0 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(348 3) rotate(2 49 45)" d="M0 0L22 90L49 22L76 90L98 0"/></g><g transform="translate(18.0 176) scale(0.837)"><path transform="translate(0 2) rotate(-2 34 45)" d="M66 17C50-7 2-6 2 45C2 96 50 97 66 73"/><path transform="translate(106 -3) rotate(2 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(224 3) rotate(-1 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(328 -2) rotate(2 33 45)" d="M0 0H66M33 0V90"/><path transform="translate(432 2) rotate(-2 27 45)" d="M54 0H3V90H54M3 45H44"/><path transform="translate(524 -2) rotate(1 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(632 3) rotate(-2 33 45)" d="M0 0H66M33 0V90"/></g></g>
+        <g fill="none" stroke="#e2412f" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)"><g transform="translate(37.9 24) scale(1.220)"><path transform="translate(0 0) rotate(-3 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(114 4) rotate(2 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(224 -2) rotate(0 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(348 3) rotate(2 49 45)" d="M0 0L22 90L49 22L76 90L98 0"/></g><g transform="translate(18.0 176) scale(0.837)"><path transform="translate(0 2) rotate(-2 34 45)" d="M66 17C50-7 2-6 2 45C2 96 50 97 66 73"/><path transform="translate(106 -3) rotate(2 40 45)" d="M40 0C-13 0-13 90 40 90C93 90 93 0 40 0Z"/><path transform="translate(224 3) rotate(-1 33 45)" d="M2 90V0L64 90V0"/><path transform="translate(328 -2) rotate(2 33 45)" d="M0 0H66M33 0V90"/><path transform="translate(432 2) rotate(-2 27 45)" d="M54 0H3V90H54M3 45H44"/><path transform="translate(524 -2) rotate(1 35 45)" d="M65 15C56 3 44 0 33 0C14 0 4 11 4 23C4 40 19 43 34 45C51 47 66 52 66 68C66 82 52 90 34 90C20 90 9 85 2 75"/><path transform="translate(632 3) rotate(-2 33 45)" d="M0 0H66M33 0V90"/></g></g>
+      </svg></h1>
+      <div class="actions">
+        <p id="best"></p>
+        <button class="primary" id="play" data-snow data-focus>Play</button>
+        <div class="row">
+          <button id="help-open">How to play</button>
+          <button data-sound></button>
+        </div>
+        <p class="credit">Snow by <a href="https://www.npmjs.com/package/@encrivolabs/snow" target="_blank" rel="noopener">@encrivolabs/snow</a></p>
+      </div>
+    </section>
+
+    <section class="panel" data-snow data-for="help" aria-labelledby="help-title" hidden>
+      <h2 id="help-title">How to play</h2>
+      <p>Tap where you want to throw. On a keyboard, aim with the arrow keys and throw with Space.</p>
+      <ul class="guide">
+        <li><canvas data-kind="kid" data-look="1" width="170" height="190"></canvas><div><b>Hit everyone who pops up.</b> Farther away pays more. Four hits in a row raise your multiplier, and a miss resets it.</div></li>
+        <li><canvas data-kind="kid" data-windup="1" width="170" height="190"></canvas><div><b>Watch for a raised arm.</b> Hit the thrower first, or knock the snowball out of the air.</div></li>
+        <li><canvas data-kind="snowman" width="170" height="190"></canvas><div><b>Snowmen take two hits.</b> Penguins take one, but they're quick.</div></li>
+        <li><canvas data-kind="gift" data-power="triple" width="170" height="190"></canvas><div><b>Presents are power-ups:</b> triple throw, slow time or giant snowballs.</div></li>
+        <li><canvas data-kind="cocoa" width="170" height="190"></canvas><div><b>Don't hit the cocoa lady.</b> It costs 150 points and your streak.</div></li>
+      </ul>
+      <div class="row">
+        <button class="primary" id="help-play" data-focus>Play</button>
+        <button id="help-back">Back</button>
+      </div>
+    </section>
+
+    <section class="hud" data-for="play pause" aria-label="Score" hidden>
+      <div class="tally"><span id="score">0</span>
+        <div class="combo"><b id="multiplier" data-level="1">×1</b><span id="pips"></span></div>
+      </div>
+      <div id="clock"><span id="time">60</span></div>
+      <button id="pause-open" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round" /></svg></button>
+      <div id="power" hidden><span id="power-name"></span><i><i id="power-bar"></i></i></div>
+      <div id="countdown" aria-live="assertive"></div>
+    </section>
+
+    <section class="panel small" data-for="pause" aria-labelledby="pause-title" hidden>
+      <h2 id="pause-title">Paused</h2>
+      <button class="primary" id="resume" data-focus>Resume</button>
+      <button id="restart">Restart</button>
+      <button data-sound></button>
+      <button id="quit">Quit to menu</button>
+    </section>
+
+    <section class="panel small results" data-snow data-for="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Time's up</h2>
+      <p id="final-score"></p>
+      <p id="final-best"></p>
+      <p id="verdict"></p>
+      <dl>
+        <div><dt>Accuracy</dt><dd id="accuracy"></dd></div>
+        <div><dt>Best streak</dt><dd id="streak"></dd></div>
+        <div><dt>Blocked</dt><dd id="blocked"></dd></div>
+      </dl>
+      <div class="stack" id="result-actions">
+        <button class="primary" id="again" data-snow>Play again</button>
+        <div class="row">
+          <button id="share">Share score</button>
+          <button id="results-menu">Menu</button>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <noscript>Snow Contest needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

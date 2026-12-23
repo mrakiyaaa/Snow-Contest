@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fira-sans-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fira-sans-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1b2a52;
+  --snow: #fff;
+  --ice: #dce9f8;
+  --red: #e2412f;
+  --red-deep: #ad2a22;
+  --red-text: #b52a1d;
+  --gold: #ffbf3f;
+  --edge: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(14px, env(safe-area-inset-top));
+  --bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  background: #2f5587;
+  color: var(--ink);
+  font: 500 1rem/1.45 "Fira Sans", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+[data-screen="play"] #game { cursor: none; }
+
+/* Buttons sit on a solid edge and press down into it. Scoped to <main> so the
+   snow package's own toggle, which is added to <body>, keeps its styles. */
+main button {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--snow);
+  box-shadow: 0 4px 0 #9fbce0;
+  color: var(--ink);
+  font: 900 1.05rem/1.2 "Fira Sans", system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+main button:hover { background: #eef5fd; }
+main button:active { transform: translateY(4px); box-shadow: 0 0 0 #9fbce0; }
+.primary { min-height: 64px; background: var(--red); box-shadow: 0 6px 0 var(--red-deep); color: #fff; font-size: 1.6rem; }
+.primary:hover { background: #cf3626; }
+.primary:active { transform: translateY(6px); box-shadow: 0 0 0 var(--red-deep); }
+/* Screens move focus themselves, so the ring only shows for keyboard players. */
+:focus-visible { outline: none; }
+[data-keys] :focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+[data-keys] #game { outline: none; }
+
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; }
+a { color: inherit; text-underline-offset: 3px; }
+
+/* Menu: the title owns the sky, the actions sit on your own snowbank. */
+.menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--top) + 3.5vh) var(--edge) var(--bottom);
+  pointer-events: none;
+}
+.menu a, .menu button { pointer-events: auto; }
+.menu h1 { width: min(88vw, 64vh, 620px); line-height: 0; }
+.menu h1 svg { width: 100%; height: auto; overflow: visible; }
+.actions { width: min(100%, 360px); display: grid; gap: 14px; text-align: center; }
+#best { justify-self: center; padding: 5px 16px; border-radius: 99px; background: var(--ink); color: #fff; }
+/* Tall enough to keep the snow toggle in the corner clear of the buttons above. */
+.credit { min-height: 40px; display: grid; grid-auto-flow: column; gap: 0.3em; place-content: center; font-size: 0.9rem; }
+
+/* Panels: help, pause, results. */
+.panel {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 2 * var(--edge)), 560px);
+  height: fit-content;
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--snow);
+  box-shadow: 0 8px 0 #9fbce0;
+}
+.panel.small { width: min(calc(100% - 2 * var(--edge)), 380px); text-align: center; }
+.panel button:not(.primary) { background: var(--ice); }
+.panel button:not(.primary):hover { background: #cddff4; }
+h2 { font-size: 2rem; font-weight: 900; line-height: 1.1; }
+b { font-weight: 900; }
+
+.guide { padding: 0; list-style: none; display: grid; gap: 8px; }
+.guide li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; }
+.guide canvas { width: 58px; height: 65px; border-radius: 12px; background: #8fb2d9; }
+
+.results #final-score { justify-self: center; padding: 0 12px; color: var(--red-text); font-size: 4.2rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#final-best { font-weight: 900; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0; border-radius: 14px; background: var(--ice); }
+dl div { display: flex; flex-direction: column-reverse; }
+dt { font-size: 0.88rem; }
+dd { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
+.stack { display: grid; gap: 16px; }
+
+/* Heads-up display. */
+.hud { position: fixed; inset: 0; pointer-events: none; color: #fff; font-weight: 900; }
+.hud > * { position: absolute; }
+.tally { top: var(--top); left: var(--edge); }
+#score { font-size: 2.3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.combo { display: flex; align-items: center; gap: 9px; margin-top: 6px; }
+#multiplier { padding: 1px 10px; border-radius: 9px; background: var(--ink); font-size: 1.25rem; }
+#multiplier[data-level="3"], #multiplier[data-level="4"] { background: var(--gold); color: var(--ink); }
+#multiplier[data-level="5"] { background: var(--red); }
+#pips { display: flex; gap: 5px; }
+#pips i { width: 11px; height: 11px; border-radius: 50%; background: rgb(27 42 82 / 0.55); }
+#pips i.on { background: #fff; }
+#clock { top: var(--top); left: 50%; translate: -50%; min-width: 84px; padding: 4px 14px; border-radius: 16px; background: var(--ink); text-align: center; font-size: 2.3rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#clock.low { background: var(--red); }
+#pause-open { top: var(--top); right: var(--edge); width: 48px; padding: 10px; pointer-events: auto; }
+#pause-open svg { display: block; width: 28px; height: 28px; }
+#power { top: calc(var(--top) + 66px); left: 50%; translate: -50%; width: 190px; padding: 6px 12px 10px; border-radius: 12px; background: var(--power); text-align: center; }
+#power > i { display: block; height: 7px; margin-top: 5px; border-radius: 9px; background: rgb(0 0 0 / 0.3); overflow: hidden; }
+#power-bar { display: block; height: 100%; border-radius: 9px; background: #fff; transform-origin: left; }
+#countdown { inset: 0 0 12%; display: grid; place-content: center; font-size: clamp(5rem, 26vmin, 11rem); -webkit-text-stroke: 0.12em var(--ink); paint-order: stroke fill; }
+
+noscript { position: fixed; inset: auto 0 45%; text-align: center; color: #fff; font-size: 1.3rem; }
+
+/* Phones held sideways. */
+@media (max-height: 480px) {
+  .menu { flex-direction: row; justify-content: center; align-items: center; gap: 5vw; padding-top: var(--top); }
+  .menu h1 { width: min(46vw, 110vh); }
+  .actions { width: 280px; gap: 10px; }
+  .panel { gap: 9px; padding: 14px 20px; }
+  .panel { width: min(calc(100% - 2 * var(--edge)), 780px); }
+  .panel.small { width: min(calc(100% - 2 * var(--edge)), 520px); }
+  .guide { grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 0.88rem; line-height: 1.3; }
+  .guide li { grid-template-columns: 46px 1fr; gap: 10px; }
+  .guide canvas { width: 46px; height: 51px; }
+  h2 { font-size: 1.5rem; }
+  .primary { min-height: 50px; font-size: 1.3rem; }
+  .results #final-score { font-size: 2.8rem; }
+  .results h2, .results #verdict { display: none; }
+  #score, #clock { font-size: 1.7rem; }
+  #power { top: calc(var(--top) + 48px); }
+}

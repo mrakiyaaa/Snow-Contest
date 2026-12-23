@@ -1,0 +1,23 @@
+{
+  "name": "snow-contest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 60-second snowball fight in the browser.",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@encrivolabs/snow": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
